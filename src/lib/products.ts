@@ -1,4 +1,5 @@
 import { Gender, Language, Product, genderLabels } from "./types";
+import { PROMO } from "./promo";
 
 type ColorKey = "noir" | "blanc";
 
@@ -22,7 +23,8 @@ function makeProduct(
     name: `T-shirt Follow Jesus — ${genderLabels[gender]}, ${colors[colorKey].label}`,
     gender,
     color: colors[colorKey],
-    price: 5000,
+    price: PROMO.price,
+originalPrice: PROMO.regularPrice,
     images: {
       fr: [img(gender, colorKey, "fr", 1), img(gender, colorKey, "fr", 2)],
       en: [img(gender, colorKey, "en", 1), img(gender, colorKey, "en", 2)],

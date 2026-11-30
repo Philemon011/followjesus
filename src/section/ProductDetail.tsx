@@ -11,6 +11,8 @@ import { StarRating } from "@/components/StarRating";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductReviews } from "@/components/ProductReviews";
 import { useCart } from "@/lib/cart-context";
+import { PriceTag } from "@/components/PriceTag";
+import { CompactCountdown } from "@/components/Countdown";
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
@@ -117,9 +119,14 @@ export function ProductDetail({ product, related }: { product: Product; related:
             {product.name}
           </h1>
 
-          <p className="font-display font-bold text-xl md:text-2xl mb-8">
-            {formatPrice(product.price)}
-          </p>
+          <div className="mb-8">
+  <PriceTag price={product.price} originalPrice={product.originalPrice} size="lg" />
+  {product.originalPrice && (
+    <p className="font-body text-xs text-scarlet mt-2">
+      Offre de prélancement : fin dans <CompactCountdown />
+    </p>
+  )}
+</div>
 
           {/* Modèle */}
           <div className="mb-8">

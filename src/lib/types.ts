@@ -23,4 +23,5 @@ export interface Product {
   featured?: boolean;
   rating?: number; // 0 à 5
   reviewCount?: number;
+  originalPrice?: number; // ancien prix barré (promo)
 }

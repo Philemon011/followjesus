@@ -6,10 +6,12 @@ import Image from "next/image";
 import { Product, genderLabels } from "@/lib/types";
 import { StarRating } from "./StarRating";
 import { useCart } from "@/lib/cart-context";
+import { PriceTag } from "./PriceTag";
+import { PROMO_DISCOUNT } from "@/lib/promo";
 
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
-}
+// function formatPrice(price: number) {
+//   return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
+// }
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -55,6 +57,12 @@ export function ProductCard({ product }: { product: Product }) {
             FR · EN
           </span>
 
+          {product.originalPrice && (
+  <span className="absolute top-3 right-3 bg-scarlet text-white font-body text-[10px] font-medium tracking-wide px-2 py-1">
+    −{PROMO_DISCOUNT} %
+  </span>
+)}
+
           <button
             onClick={(e) => {
               e.preventDefault();
@@ -97,9 +105,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
 
         <div className="flex items-center justify-between">
-          <p className="font-display font-bold text-sm md:text-base">
-            {formatPrice(product.price)}
-          </p>
+          <PriceTag price={product.price} originalPrice={product.originalPrice} />
 
           <button
             onClick={handleQuickAdd}

@@ -41,6 +41,15 @@
       scroll-behavior: auto !important;
     }
   }
+
+  :root {
+  --promo-h: 40px;
+}
+
+body {
+  padding-top: var(--promo-h);
+  transition: padding-top 0.3s ease;
+}
 }
 
 @layer utilities {

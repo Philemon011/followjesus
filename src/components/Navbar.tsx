@@ -46,8 +46,9 @@ export function Navbar({ solid = false }: NavbarProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${headerBg}`}
-      >
+  style={{ top: "var(--promo-h, 0px)" }}
+  className={`fixed left-0 right-0 z-50 transition-[background-color,border-color,top] duration-300 ${headerBg}`}
+>
         <div className="flex items-center justify-between px-6 md:px-12 h-20">
           <Link href="/" className={`font-signature text-2xl z-10 ${textColor}`}>
             Follow Jesus
