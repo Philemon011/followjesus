@@ -75,7 +75,7 @@ export function PromoPopup() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-md bg-ink text-white border border-white/10 overflow-hidden"
+            className="relative w-full max-w-lg max-h-[calc(100vh-2rem)] overflow-x-hidden overflow-y-auto bg-ink text-white border border-white/10"
           >
             <span
               aria-hidden="true"
@@ -95,7 +95,7 @@ export function PromoPopup() {
               </svg>
             </button>
 
-            <div className="relative px-6 sm:px-10 py-12 text-center">
+            <div className="relative px-5 sm:px-8 py-12 text-center">
               <p className="font-signature text-scarlet text-lg mb-3">
                 Offre de prélancement
               </p>
@@ -119,7 +119,7 @@ export function PromoPopup() {
                 L&apos;offre se termine dans
               </p>
               <div className="flex justify-center mb-8">
-                <CountdownBoxes boxClassName="bg-scarlet text-white border-transparent" />
+                <CountdownBoxes size="sm" boxClassName="bg-scarlet text-white border-transparent" />
               </div>
 
               <Link
